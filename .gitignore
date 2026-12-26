@@ -11,8 +11,7 @@
 /node_modules/
 /package-lock.json
 
-# Styles : seul le CSS final (global.min.css), chargé par le site, est versionné
-/stylesheets/*.scss
+# Styles : la source SCSS et le CSS final (global.min.css), chargé par le site, sont versionnés, pas les fichiers intermédiaires
 /stylesheets/*.map
 /stylesheets/global.css
 

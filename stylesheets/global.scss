@@ -1,0 +1,326 @@
+/* ========================================
+   CONFIGURATION BOOTSTRAP (AVANT IMPORT)
+   ======================================== */
+
+/* === COULEURS PRINCIPALES === */
+$primary:   #367447;
+$secondary: #6c757d;
+$success:   #198754;
+$danger:    #dc4e5e;
+$warning:   #ffc107;
+$info:      #0dcaf0;
+$light:     desaturate(lighten($primary, 50%), 10%);
+$dark:      #212529;
+
+/* === PALETTE PERSONNALISÉE === */
+$theme-colors: (
+  "primary":   $primary,
+  "secondary": $secondary,
+  "success":   $success,
+  "danger":    $danger,
+  "warning":   $warning,
+  "info":      $info,
+  "light":     $light,
+  "dark":      $dark
+);
+
+/* === TYPOGRAPHIE === */
+$font-family-base: 'Inter', sans-serif;
+$font-size-base: 1rem;
+$font-weight-base: 400;
+$headings-font-weight: 600;
+
+/* === TEXTES === */
+$body-color: #1f2937;
+
+/* === LIENS === */
+$link-color: $primary;
+$link-hover-color: darken($link-color, 10%);
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+/* === ESPACEMENTS === */
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: 3rem
+);
+
+/* === BORDURES === */
+$border-radius: 0.5rem;
+$border-radius-sm: 0.25rem;
+$border-radius-lg: 1rem;
+
+/* === BOUTONS === */
+$btn-padding-y: 0.5rem;
+$btn-padding-x: 1rem;
+$btn-border-radius: $border-radius;
+$btn-font-weight: 500;
+$bs-btn-color: #ffffff;
+
+/* === FORMULAIRES === */
+$input-padding-y: 0.5rem;
+$input-padding-x: 0.75rem;
+$input-border-radius: $border-radius;
+
+/* === NAVBAR === */
+$navbar-padding-y: 1rem;
+
+/* === OMBRES === */
+$box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+$box-shadow-sm: 0 .125rem .25rem rgba(0,0,0,.075);
+
+/* === BREAKPOINTS === */
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+/* ========================================
+   IMPORT BOOTSTRAP
+   ======================================== */
+
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+$bootstrap-icons-font-dir: "../node_modules/bootstrap-icons/font/fonts";
+@import "../node_modules/bootstrap-icons/font/bootstrap-icons";
+
+/* ========================================
+   CUSTOM CSS
+   ======================================== */
+
+.bg-gradient-primary {
+  background: linear-gradient(150deg, $primary 0%, darken($primary, 15%) 100%) !important;
+}
+
+.homepage-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.homepage-feature {
+    padding: 0.5rem 0.25rem;
+}
+
+.homepage-feature-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.625rem;
+    background: rgba($primary, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.homepage-feature-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: $primary;
+}
+
+.homepage-feature h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.homepage-feature p {
+    margin: 0;
+    color: #4b5568;
+    font-size: 0.92rem;
+}
+
+@media (max-width: 991.98px) {
+    .homepage-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .homepage-feature-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+body {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+    padding-top: 70px; /* adapter à la hauteur du header */
+}
+
+main{
+    margin-top: 40px !important;
+}
+
+footer {
+    margin-top: auto !important;
+}
+
+.receipt_image{
+    border: 1px solid $secondary !important;
+    border-radius: $border-radius !important;
+}
+
+.receipt_image:hover {
+    box-shadow: $box-shadow !important;
+    transition: box-shadow 0.3s ease-in-out !important;
+}
+
+/* === FORMULAIRE D'INSCRIPTION MULTI-ETAPES ===
+   L'affichage des étapes est géré par la classe d-none (scripts/pages/register.js). */
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+.is-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+/* === HEADER DE L'APPLICATION (includes/app-header.php, pages avec <body class="app">) === */
+// Logo + sélecteur d'organisation : sur mobile, le sélecteur prend la place libre entre le logo et le burger
+// (nom tronqué « … » s'il est trop long) ; base 0 : le burger reste sur la même ligne quel que soit le nom
+.app-header-start {
+    flex: 1 1 0%;
+    min-width: 0;
+
+    // xl : le menu complet (jusqu'à 5 liens pour un administrateur) ne tient sur une ligne qu'à partir de 1200 px
+    @include media-breakpoint-up(xl) {
+        flex: 0 1 auto;
+    }
+}
+
+.app-org-switch {
+    min-width: 0;
+    flex: 1 1 auto;
+
+    @include media-breakpoint-up(xl) {
+        width: 14rem;
+        flex: 0 0 auto;
+    }
+}
+
+// Bouton rond du menu du compte
+.app-account-button {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* === NAVIGATION DU BAS (mobile et tablette, includes/app-bottom-nav.php) === */
+// Hauteur de la barre (sans la zone de la barre d'accueil des iPhone, ajoutée par env(safe-area-inset-bottom))
+$app-bottom-nav-height: 64px;
+
+.app-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: $zindex-fixed;
+    display: flex;
+    align-items: stretch;
+    height: calc(#{$app-bottom-nav-height} + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: $white;
+    border-top: 1px solid $border-color;
+    box-shadow: 0 -0.25rem 1rem rgba($black, 0.06);
+}
+
+// Un bouton : icône au-dessus, libellé court en dessous (comme une application)
+.app-bottom-nav-item,
+.app-bottom-nav-center {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.25rem 0.125rem;
+    border: 0;
+    background: none;
+    color: $secondary;
+    font-size: 0.72rem;
+    line-height: 1.1;
+    text-decoration: none;
+
+    span {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &:hover {
+        color: $primary;
+        text-decoration: none;
+    }
+
+    &.active {
+        color: $primary;
+        font-weight: 600;
+    }
+}
+
+.app-bottom-nav-item .bi {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+// Bouton central (nouvelle demande) : rond, vert, qui dépasse au-dessus de la barre
+.app-bottom-nav-center {
+    justify-content: flex-end;
+    padding-bottom: 0.45rem;
+}
+
+.app-bottom-nav-center-circle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    margin-top: -1.6rem;
+    border-radius: 50%;
+    background-color: $primary;
+    color: $white;
+    font-size: 1.6rem;
+    box-shadow: 0 0.35rem 0.9rem rgba($primary, 0.4);
+    border: 4px solid $white;
+    transition: transform 0.15s ease-in-out;
+
+    .app-bottom-nav-center:hover &,
+    .app-bottom-nav-center.active & {
+        transform: scale(1.05);
+    }
+}
+
+// Panneau « Plus » : hauteur selon son contenu, coins arrondis en haut
+.app-more-menu.offcanvas-bottom {
+    height: auto;
+    max-height: 80vh;
+    border-top-left-radius: $border-radius-lg;
+    border-top-right-radius: $border-radius-lg;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+// Place pour la barre en bas des pages (le footer reste visible au-dessus d'elle)
+@include media-breakpoint-down(xl) {
+    body.app {
+        padding-bottom: calc(#{$app-bottom-nav-height} + env(safe-area-inset-bottom));
+    }
+}
+

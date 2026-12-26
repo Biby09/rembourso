@@ -72,7 +72,7 @@ En cas d'échec, la raison est écrite dans le journal d'erreurs PHP (`sendMail 
 
 ### Compilation des styles
 
-Les feuilles de style sont écrites en SCSS (`stylesheets/global.scss`) puis compilées en CSS avec Sass, et minifiées/purgées avec PostCSS. Seul le résultat final (`global.min.css`) est versionné : la source SCSS et les fichiers intermédiaires restent en local.
+Les feuilles de style sont écrites en SCSS (`stylesheets/global.scss`) puis compilées en CSS avec Sass, et minifiées/purgées avec PostCSS. La source SCSS et le résultat final (`global.min.css`, chargé par le site) sont versionnés, pas les fichiers intermédiaires (`global.css`, `.map`).
 
 ```bash
 sass stylesheets/global.scss:stylesheets/global.css --no-source-map
@@ -109,7 +109,7 @@ login/          Authentification, mot de passe oublié
 migration/      Scripts SQL à exécuter en production lors des déploiements (préfixés par la date)
 register/       Inscription
 scripts/        JavaScript côté client (modules ES natifs, sans build)
-stylesheets/    CSS compilé (sources SCSS non versionnées)
+stylesheets/    Source SCSS et CSS final compilé
 uploads/        Fichiers uploadés (justificatifs)
 vendor/         Dépendances PHP (Composer)
 ```
