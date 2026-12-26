@@ -11,6 +11,11 @@
 /node_modules/
 /package-lock.json
 
+# Styles : seul le CSS final (global.min.css), chargé par le site, est versionné
+/stylesheets/*.scss
+/stylesheets/*.map
+/stylesheets/global.css
+
 # Uploads / generated media (sauf le .htaccess qui bloque l'accès direct aux quittances)
 /uploads/*
 !/uploads/.htaccess
